@@ -27,8 +27,8 @@ AssetsDir = os.path.join(OBSIDIAN_VAULT_DIR, 'assets')
 
 exit()
 
-VaultFolder = './NotesToPostSourceTest'  # 笔记库目录
-TmpDir = './NotesToPostTmp'  # 中间目录
+# VaultFolder = './NotesToPostSourceTest'  # 笔记库目录
+# TmpDir = './NotesToPostTmp'  # 中间目录
 blacklist = ['Private', 'DoNotPost']  # 黑名单
 whitelist = ['Public']  # 白名单
 
@@ -85,28 +85,7 @@ def remove_toc(content, titles):
     for line in lines_to_remove:
         content = content.replace(line+'\n', '', 1)
     return content
-   
-# def reformat_code_blocks(content):
-    # lines = content.split('\n')
-    # new_lines = []
-    # in_code_block = False
 
-    # for line in lines:
-        # if line.strip() == '```csharp':
-            # in_code_block = True
-            # new_lines.append('\n' + line)
-        # elif line.strip() == '```':
-            # in_code_block = False
-            # new_lines.append(line + '\n')
-        # elif in_code_block:
-            # # 添加换行符
-            # line = line.replace(';', ';\n').replace('{', '{\n').replace('}', '}\n')
-            # new_lines.append(textwrap.indent(line, '    '))
-        # else:
-            # new_lines.append(line)
-
-    # return '\n'.join(new_lines)
-    
 # 处理笔记
 def process_note(source_note_path, target_note_path, note_name, folder_name):
     with open(source_note_path, 'r', encoding='utf-8') as source_file:
@@ -145,8 +124,7 @@ def process_note(source_note_path, target_note_path, note_name, folder_name):
         # Reduce consecutive empty lines to a single one
         content = re.sub(r'\n\s*\n\s*\n+', '\n\n', content)
         
-       # 对代码块进行重新排版
-        content = reformat_code_blocks(content)
+
         
         # 写入目标文件
         with open(target_note_path, 'w', encoding='utf-8') as target_file:
@@ -159,7 +137,7 @@ def traverse_dir(base_dir):
             if filename.endswith('.md') and check_filename(filename):
                 # 处理图片
                 source_image_dir = os.path.join(VaultFolder, 'assets', os.path.splitext(filename)[0])
-                target_dir = dirpath.replace(VaultFolder, TmpDir)
+                target_dir = dirpath.replace(VaultFolder, BLOG_TMP_DIR)
                 target_image_dir = os.path.join(target_dir, os.path.splitext(filename)[0])
                 if os.path.isdir(source_image_dir):
                     if not os.path.exists(target_image_dir):
@@ -176,6 +154,6 @@ def traverse_dir(base_dir):
 
 # 入口函数
 def main():
-    traverse_dir(VaultFolder)
+    traverse_dir(OBSIDIAN_VAULT_DIR)
 
 main()

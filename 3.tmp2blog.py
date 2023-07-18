@@ -68,18 +68,18 @@ def copy_and_compare(src_dir, dst_dir, log_dir, log_file):
                         f.write(f'New file: {dst_item}\n')
 
 def main():
-    src_dir = './CopyTestSource'
-    dst_dir = './CopyTestDes'
+    # src_dir = './CopyTestSource'
+    # dst_dir = './CopyTestDes'
     timestamp = datetime.datetime.now().strftime('%Y%m%d_%H%M%S')
-    log_dir = f'logs_{timestamp}'
-    log_file = os.path.join(log_dir, 'log.txt')
+    LOG_DIR = os.environ['LOG_DIR']
+    current_log_dir = log_path = os.path.join(LOG_DIR, f'logs_{timestamp}')
+    log_file = os.path.join(current_log_dir, 'log.txt')
 
     os.makedirs(log_dir, exist_ok=True)
 
-    copy_and_compare(src_dir, dst_dir, log_dir, log_file)
+    copy_and_compare(BLOG_TMP_DIR, BLOG_PROJ_SOURCE_POST_DIR, log_dir, log_file)
 
     print(f'Logs have been written to {log_dir}')
 
 
-if __name__ == "__main__":
-    main()
+main()
