@@ -25,7 +25,6 @@ LOG_DIR = os.environ['LOG_DIR']
 
 AssetsDir = os.path.join(OBSIDIAN_VAULT_DIR, 'assets')
 
-exit()
 
 # VaultFolder = './NotesToPostSourceTest'  # 笔记库目录
 # TmpDir = './NotesToPostTmp'  # 中间目录
@@ -55,7 +54,6 @@ catalog: true
 ---
 """
     return config_info
-
 
 def is_toc_line(line, titles):
     line = line.strip()
@@ -136,8 +134,8 @@ def traverse_dir(base_dir):
         for filename in filenames:
             if filename.endswith('.md') and check_filename(filename):
                 # 处理图片
-                source_image_dir = os.path.join(VaultFolder, 'assets', os.path.splitext(filename)[0])
-                target_dir = dirpath.replace(VaultFolder, BLOG_TMP_DIR)
+                source_image_dir = os.path.join(OBSIDIAN_VAULT_DIR, 'assets', os.path.splitext(filename)[0])
+                target_dir = dirpath.replace(OBSIDIAN_VAULT_DIR, BLOG_TMP_DIR)
                 target_image_dir = os.path.join(target_dir, os.path.splitext(filename)[0])
                 if os.path.isdir(source_image_dir):
                     if not os.path.exists(target_image_dir):

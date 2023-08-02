@@ -2,6 +2,7 @@ import os
 import shutil
 import html2text
 import re
+import datetime
 
 
 # 印象笔记导出的HTML文件路径
@@ -30,6 +31,7 @@ def add_triple_backticks_to_code(html_content, filename):
     # 正则表达式匹配HTML中的<pre>...</pre>标签
     code_pattern = re.compile(r'<pre.*?>(<code.*?>)(.*?)(</code>)</pre>', re.DOTALL)
     
+
     if code_pattern.search(html_content):
         with open(os.path.join(LOG_DIR, 'code_files.log'), 'a', encoding='utf-8') as log_file:
             log_file.write(f"{filename}\n")
@@ -82,6 +84,15 @@ def convert_html_to_md(source_folder, target_folder):
             # 源文件路径和中间文件路径
             source_file = os.path.join(source_folder, filename)
             #intermediate_file = os.path.join(target_folder, os.path.splitext(filename)[0] + ".tmp.md")
+
+            # 目标文件路径
+            target_file = os.path.join(target_folder, os.path.splitext(filename)[0] + ".md")
+
+            # Check if the target Markdown file already exists, if it does, skip the conversion
+            if os.path.isfile(target_file):
+                print(f"Target file {target_file} already exists, skipping...")
+                continue
+
 
             # 使用html2text库转换HTML为Markdown
             h = html2text.HTML2Text()
@@ -151,9 +162,6 @@ def convert_html_to_md(source_folder, target_folder):
             markdown_content = re.sub(r'\n\s*\n\s*\n+', '\n\n', markdown_content)
             
 
-
-            # 目标文件路径
-            target_file = os.path.join(target_folder, os.path.splitext(filename)[0] + ".md")
 
 
 

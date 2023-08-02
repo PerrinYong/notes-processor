@@ -15,5 +15,5 @@ git add .
 
 echo ================================hexo backup
 
-call hexo backup
+call %HEXO_CMD% backup
 

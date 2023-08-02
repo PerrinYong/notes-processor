@@ -4,12 +4,12 @@
 setlocal
 
 REM Initialize environment variables
-set HTML_DIR=H:\00_MyNotes\Yinxiang-test\YinxiangHTMLDir
-set OBSIDIAN_VAULT_DIR=H:\00_MyNotes\Yinxiang-test\ObsidianOutputDir
-set BLOG_TMP_DIR=H:\00_MyNotes\Yinxiang-test\NotesToPostTmp
-set BLOG_PROJ_DIR=H:\00_MySelf\01_MyBlog\blog_project_test
-set BLOG_PROJ_SOURCE_POST_DIR=H:\00_MySelf\01_MyBlog\blog_project_test\source\_posts
-set LOG_DIR=H:\00_MyNotes\Yinxiang-test\LogDir
+set HTML_DIR=H:\00_MyNotes\1-Yinxiang
+set OBSIDIAN_VAULT_DIR=H:\00_MyNotes\2-ObsidianVault-Yinxiang
+set BLOG_TMP_DIR=H:\00_MyNotes\3-BlogTmp
+set BLOG_PROJ_DIR=H:\00_MySelf\01_MyBlog\blog_project
+set BLOG_PROJ_SOURCE_POST_DIR=H:\00_MySelf\01_MyBlog\blog_project\source\_posts
+set LOG_DIR=H:\00_MyNotes\NotesProcessor\LogDir
 
 
 REM Run different tasks based on the input argument

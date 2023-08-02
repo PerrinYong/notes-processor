@@ -3,7 +3,7 @@ import shutil
 import filecmp
 import difflib
 import datetime
-
+import re
 
 # 印象笔记导出的HTML文件路径
 HTML_DIR = os.environ['HTML_DIR']
@@ -25,7 +25,6 @@ LOG_DIR = os.environ['LOG_DIR']
 
 AssetsDir = os.path.join(OBSIDIAN_VAULT_DIR, 'assets')
 
-exit()
 
 def diff_files(src, dst, log_dir):
     diff_file = os.path.join(log_dir, os.path.basename(src) + '.diff')
@@ -38,6 +37,18 @@ def diff_files(src, dst, log_dir):
         )
         f3.writelines(diff)
 
+
+def rename_folder(dst_item):
+    folder_name = os.path.basename(dst_item)
+    match = re.match(r'^\d+-\d+(.*)', folder_name)
+    if match:
+        new_folder_name = match.group(1)
+        parent_dir = os.path.dirname(dst_item)
+        new_folder_path = os.path.join(parent_dir, new_folder_name)
+        os.rename(dst_item, new_folder_path)
+        return new_folder_path
+    return dst_item
+
 def copy_and_compare(src_dir, dst_dir, log_dir, log_file):
     if not os.path.exists(dst_dir):
         os.makedirs(dst_dir)
@@ -47,6 +58,8 @@ def copy_and_compare(src_dir, dst_dir, log_dir, log_file):
         dst_item = os.path.join(dst_dir, item)
 
         if os.path.isdir(src_item):
+            # 修改的部分: 重命名文件夹并获取新的路径
+            dst_item = rename_folder(dst_item)
             copy_and_compare(src_item, dst_item, log_dir, log_file)
         else:
             is_new = not os.path.exists(dst_item)
@@ -75,11 +88,11 @@ def main():
     current_log_dir = log_path = os.path.join(LOG_DIR, f'logs_{timestamp}')
     log_file = os.path.join(current_log_dir, 'log.txt')
 
-    os.makedirs(log_dir, exist_ok=True)
+    os.makedirs(current_log_dir, exist_ok=True)
 
-    copy_and_compare(BLOG_TMP_DIR, BLOG_PROJ_SOURCE_POST_DIR, log_dir, log_file)
+    copy_and_compare(BLOG_TMP_DIR, BLOG_PROJ_SOURCE_POST_DIR, current_log_dir, log_file)
 
-    print(f'Logs have been written to {log_dir}')
+    print(f'Logs have been written to {LOG_DIR}')
 
 
 main()
